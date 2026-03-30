@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CACAO·M | Le magazine du chocolat vivant</title>
+  <!-- Polices uniques : Playfair Display pour l'élégance, plus une sans-serif contemporaine -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #F9F4E8;
+      color: #3E2A21;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* PALETTE COULEURS CHOCOLAT : bruns, caramel, crémeux */
+    :root {
+      --choco-dark: #3E2A21;
+      --choco-deep: #5C3E2B;
+      --choco-milk: #8B5A3C;
+      --choco-light: #B87C4A;
+      --caramel: #D9A13B;
+      --caramel-doré: #E8C27A;
+      --cream-choco: #FEF7E8;
+      --beige-cacao: #F5EDE2;
+      --cacao-poudre: #D9C4A7;
+    }
+
+    /* texture grain de cacao subtil en fond */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 15% 30%, rgba(139, 90, 60, 0.08) 2px, transparent 2px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Typographie signature */
+    h1, h2, h3, .logo, .nav-links a, .mag-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      color: var(--choco-dark);
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--choco-light);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    /* Header ruban chocolat */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0 24px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid rgba(139, 90, 60, 0.3);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--choco-dark);
+      position: relative;
+    }
+    .logo span {
+      color: var(--caramel);
+      font-style: italic;
+    }
+    .logo::after {
+      content: "🍫";
+      font-size: 1.2rem;
+      margin-left: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 42px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--choco-deep);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a:hover {
+      color: var(--caramel);
+    }
+
+    /* boutons artisanaux */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 1px solid var(--choco-milk);
+      padding: 10px 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      border-radius: 40px;
+    }
+
+    .btn-primary {
+      background: var(--choco-milk);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--choco-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(92, 62, 43, 0.3);
+    }
+
+    .btn-outline {
+      border-color: var(--caramel);
+      color: var(--choco-dark);
+    }
+    .btn-outline:hover {
+      background: rgba(217, 161, 59, 0.15);
+      border-color: var(--caramel-doré);
+    }
+
+    /* Hero — images chocolat */
+    .hero {
+      padding: 60px 0 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      background: rgba(139, 90, 60, 0.12);
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--choco-light);
+      border-radius: 40px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--choco-dark);
+    }
+    .hero h1 i {
+      color: var(--caramel);
+      font-style: normal;
+    }
+
+    .hero-desc {
+      color: #6F5A4A;
+      max-width: 460px;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .hero-visual {
+      background: linear-gradient(135deg, #F5E6D6, #EDDCC8);
+      border-radius: 180px 60px 180px 60px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+    }
+    .hero-visual img {
+      max-width: 100%;
+      border-radius: 120px 40px 120px 40px;
+      object-fit: cover;
+      height: 280px;
+      width: 100%;
+    }
+
+    /* Grille d'articles avec images */
+    .section {
+      padding: 80px 0;
+    }
+    .magazine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 48px;
+      margin-top: 20px;
+    }
+    .article-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #E8DBCA;
+    }
+    .article-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 28px 36px -16px rgba(62, 42, 33, 0.2);
+      border-color: var(--caramel);
+    }
+    .article-img {
+      height: 220px;
+      background: #F5EDE2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .article-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .article-card:hover .article-img img {
+      transform: scale(1.05);
+    }
+    .article-content {
+      padding: 28px;
+    }
+    .article-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+    .article-content h3 {
+      font-size: 1.5rem;
+      margin: 10px 0 12px;
+      font-weight: 700;
+      color: var(--choco-dark);
+    }
+    .article-excerpt {
+      color: #6F5A4A;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .read-more {
+      background: none;
+      border: none;
+      font-weight: 600;
+      color: var(--choco-milk);
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .read-more:hover {
+      color: var(--caramel);
+      gap: 12px;
+    }
+
+    /* Bloc dégustation avec image */
+    .tasting-note {
+      background: linear-gradient(135deg, #F5E6D6, #EFE0CE);
+      border-left: 8px solid var(--caramel);
+      padding: 48px;
+      margin: 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 32px;
+    }
+    .tasting-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      max-width: 500px;
+      color: var(--choco-dark);
+    }
+    .tasting-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+      overflow: hidden;
+    }
+    .tasting-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Signature : carte des origines avec images */
+    .origins {
+      background: var(--choco-dark);
+      color: var(--cream-choco);
+      padding: 70px 0;
+      margin: 50px 0;
+    }
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    .origin-item {
+      background: rgba(255,255,255,0.08);
+      padding: 24px 16px;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+    .origin-item:hover {
+      background: rgba(217, 161, 59, 0.2);
+      transform: translateY(-5px);
+    }
+    .origin-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 16px;
+      border: 2px solid var(--caramel);
+    }
+    .origin-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .origin-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    /* Formulaire abonnement unique */
+    .subscription {
+      background: linear-gradient(145deg, #FEF7E8, #FCF3E4);
+      padding: 64px;
+      border-radius: 48px;
+      margin: 60px 0;
+      border: 1px solid var(--cacao-poudre);
+    }
+    .sub-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+    }
+    .sub-form {
+      flex: 1;
+    }
+    .sub-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .sub-group input {
+      flex: 2;
+      padding: 14px 20px;
+      border: 1px solid var(--choco-light);
+      border-radius: 60px;
+      background: white;
+      font-family: inherit;
+    }
+    .sub-group button {
+      padding: 14px 28px;
+      border-radius: 60px;
+    }
+
+    footer {
+      background: var(--choco-dark);
+      color: var(--cacao-poudre);
+      padding: 56px 0 32px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .origins-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .subscription {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">CACAO<span>·M</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">ÉDITION</a></li>
+        <li><a href="#articles">DÉGUSTATION</a></li>
+        <li><a href="#origines">ORIGINES</a></li>
+        <li><a href="#abonnement">ABONNEMENT</a></li>
+      </ul>
+      <a href="#abonnement" class="btn btn-primary"><i class="fas fa-envelope-open-text"></i> Lire le dernier numéro</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section avec image chocolat -->
+  <section id="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-seedling"></i> Édition limitée · Fève & Esprit</div>
+          <h1>Le rituel du <i>chocolat vivant</i><br>raconté autrement</h1>
+          <p class="hero-desc">CACAO·M est le premier magazine dédié à la culture du cacao, aux maîtres chocolatiers et aux terroirs d'exception. Papier d'art, récits sensoriels.</p>
+          <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <a href="#articles" class="btn btn-primary"><i class="fas fa-book-open"></i> Explorer le sommaire</a>
+            <a href="#abonnement" class="btn btn-outline"><i class="fas fa-gift"></i> Offrir l'abonnement</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1549007953-2f2c0f240b1c?w=600&h=400&fit=crop" alt="Chocolat artisanal" style="object-fit: cover;">
+          <p style="margin-top: 20px; font-family: 'Playfair Display';">#26 — SAVEUR ORIGINE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles du magazine avec images chocolat -->
+  <section id="articles" class="section">
+    <div class="container">
+      <div class="section-sub">L'ART DE LA DÉGUSTATION</div>
+      <h2>Derniers feuilletons</h2>
+      <div class="magazine-grid" id="articlesContainer"></div>
+    </div>
+  </section>
+
+  <!-- Bloc tasting signature avec image -->
+  <div class="container">
+    <div class="tasting-note">
+      <div class="tasting-quote">
+        <i class="fas fa-quote-left" style="color: var(--caramel);"></i> Le chocolat n’est pas un dessert, c’est un territoire. Chaque fève porte en elle l’histoire d’un sol, d’un climat, d’un savoir-faire.
+      </div>
+      <div class="tasting-img">
+        <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=200&h=200&fit=crop" alt="Dégustation chocolat">
+      </div>
+    </div>
+  </div>
+
+  <!-- Origines cacao avec images -->
+  <div id="origines" class="origins">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <div class="section-sub" style="color: var(--caramel-doré);">TERROIRS D'EXCELLENCE</div>
+        <h2 style="color: var(--cream-choco);">Les 4 piliers du cacao fin</h2>
+      </div>
+      <div class="origins-grid" id="originsGrid"></div>
+    </div>
+  </div>
+
+  <!-- formulaire abonnement papier / digital -->
+  <section id="abonnement" class="container">
+    <div class="subscription">
+      <div class="sub-flex">
+        <div style="flex:1">
+          <div class="section-sub">ABONNEMENT SENSORIEL</div>
+          <h2 style="font-size: 2rem;">Recevoir CACAO·M</h2>
+          <p style="margin-top: 16px;">Édition papier imprimée sur végan paper, livrée avec un échantillon de fèves rares trois fois par an. Une expérience unique.</p>
+          <ul style="margin-top: 24px; list-style: none;">
+            <li><i class="fas fa-check-circle" style="color: var(--caramel);"></i> 4 numéros / an</li>
+            <li><i class="fas fa-check-circle" style="color: var(--caramel);"></i> Carte des accords mets-chocolat</li>
+            <li><i class="fas fa-check-circle" style="color: var(--caramel);"></i> Accès aux ateliers privés</li>
+          </ul>
+        </div>
+        <div class="sub-form">
+          <form id="chocoForm">
+            <div class="form-group" style="margin-bottom: 18px;"><input type="text" id="subName" placeholder="Nom complet" required style="border-radius: 60px;"></div>
+            <div class="form-group" style="margin-bottom: 18px;"><input type="email" id="subEmail" placeholder="Adresse email" required style="border-radius: 60px;"></div>
+            <div class="sub-group">
+              <input type="text" id="subCode" placeholder="Code postal (optionnel)">
+              <button type="submit" class="btn btn-primary" style="border-radius: 60px;"><i class="fas fa-envelope"></i> S'abonner</button>
+            </div>
+            <p id="subFeedback" style="margin-top: 16px; font-size: 0.75rem;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
+      <div><div class="logo" style="color: var(--caramel-doré);">CACAO<span style="color: var(--caramel);">·M</span></div><p style="margin-top: 12px; max-width: 260px;">Magazine indépendant célébrant l’esprit du cacao, l’éthique et le goût.</p></div>
+      <div><h4>Explorer</h4><ul style="list-style:none; margin-top: 12px;"><li>Archives</li><li>Rencontres</li><li>Boutique</li></ul></div>
+      <div><h4>Mentions légales</h4><ul style="list-style:none; margin-top:12px;"><li>Éditorial</li><li>Confidentialité</li><li>Crédits</li></ul></div>
+    </div>
+    <div class="copyright" style="text-align: center; margin-top: 56px; font-size: 0.7rem; opacity: 0.6;">© CACAO·M — Éditions Éphémères. L'art du chocolat en majesté.</div>
+  </div>
+</footer>
+
+<script>
+  // Articles avec images chocolat
+  const articles = [
+    { title: "La fève oubliée du Chiapas", category: "ENQUÊTE", excerpt: "Sur les traces d’un cacao ancestral au cœur du Mexique, rencontre avec les mayas d’aujourd’hui et leur rituel sacré.", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&h=250&fit=crop" },
+    { title: "L’alchimie du tempérage", category: "SAVOIR-FAIRE", excerpt: "Comment les maîtres chocolatiers transforment la matière brute en une ganache d’exception. Secrets de cristallisation.", img: "https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400&h=250&fit=crop" },
+    { title: "Accords insolites : chocolat & whisky", category: "DÉGUSTATION", excerpt: "Quatre assemblages audacieux signés par des sommeliers. Notes fumées, torréfiées, un équilibre rare.", img: "https://images.unsplash.com/photo-1549007953-2f2c0f240b1c?w=400&h=250&fit=crop" },
+    { title: "Le cacao de Saint-Domingue renaît", category: "PORTRAIT", excerpt: "Portrait d’une coopérative qui réhabilite des variétés historiques et exporte une nouvelle vision éthique.", img: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=250&fit=crop" }
+  ];
+
+  const containerArticles = document.getElementById('articlesContainer');
+  if(containerArticles) {
+    containerArticles.innerHTML = '';
+    articles.forEach(art => {
+      const card = document.createElement('div');
+      card.className = 'article-card';
+      card.innerHTML = `
+        <div class="article-img"><img src="${art.img}" alt="${art.title}"></div>
+        <div class="article-content">
+          <div class="article-category">${art.category}</div>
+          <h3>${art.title}</h3>
+          <div class="article-excerpt">${art.excerpt}</div>
+          <button class="read-more" data-article-title="${art.title}">Lire l’article <i class="fas fa-arrow-right"></i></button>
+        </div>
+      `;
+      containerArticles.appendChild(card);
+    });
+
+    document.querySelectorAll('.read-more').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const articleName = btn.getAttribute('data-article-title');
+        alert(`🍫 Extrait réservé aux abonnés.\n\nPour lire « ${articleName} » dans son intégralité, merci de vous abonner à CACAO·M.`);
+        document.getElementById('abonnement').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  // Origines avec images
+  const origins = [
+    { name: "Chuao, Vénézuela", desc: "Cacao Criollo aux notes florales", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=150&h=150&fit=crop" },
+    { name: "Piura, Pérou", desc: "Arômes fruités, acidité élégante", img: "https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=150&h=150&fit=crop" },
+    { name: "Sambirano, Madagascar", desc: "Cacao aux notes d'agrumes et épices", img: "https://images.unsplash.com/photo-1549007953-2f2c0f240b1c?w=150&h=150&fit=crop" },
+    { name: "Grenade, Caraïbes", desc: "Trinitario rare, finale longue", img: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=150&h=150&fit=crop" }
+  ];
+
+  const originsGrid = document.getElementById('originsGrid');
+  if(originsGrid) {
+    originsGrid.innerHTML = '';
+    origins.forEach(origin => {
+      const item = document.createElement('div');
+      item.className = 'origin-item';
+      item.innerHTML = `
+        <div class="origin-img"><img src="${origin.img}" alt="${origin.name}"></div>
+        <h4>${origin.name}</h4>
+        <p style="font-size: 0.8rem; opacity: 0.8;">${origin.desc}</p>
+      `;
+      originsGrid.appendChild(item);
+    });
+  }
+
+  // Gestion abonnement magazine
+  const subForm = document.getElementById('chocoForm');
+  const subFeedback = document.getElementById('subFeedback');
+  if(subForm) {
+    subForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subNameVal = document.getElementById('subName')?.value.trim();
+      const subEmailVal = document.getElementById('subEmail')?.value.trim();
+      if(!subNameVal || !subEmailVal) {
+        subFeedback.innerHTML = '<i class="fas fa-exclamation-circle"></i> Nous avons besoin de votre nom et email pour l’abonnement.';
+        subFeedback.style.color = '#B87C4A';
+        return;
+      }
+      const subBtn = subForm.querySelector('button[type="submit"]');
+      const originalText = subBtn.innerHTML;
+      subBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Confirmation...';
+      subBtn.disabled = true;
+      setTimeout(() => {
+        subFeedback.innerHTML = '<i class="fas fa-check-circle"></i> Merci, vous recevrez le prochain numéro papier ainsi qu’un bon de bienvenue.';
+        subFeedback.style.color = '#8B5A3C';
+        subForm.reset();
+        subBtn.innerHTML = originalText;
+        subBtn.disabled = false;
+        setTimeout(() => { subFeedback.innerHTML = ''; }, 5000);
+      }, 1000);
+    });
+  }
+
+  // ancres douces
+  document.querySelectorAll('.nav-links a, .btn-primary[href="#articles"], .btn-outline[href="#abonnement"], .btn-primary[href="#abonnement"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if(href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const targetEl = document.getElementById(targetId);
+        if(targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

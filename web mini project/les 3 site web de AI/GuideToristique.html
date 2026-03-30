@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ODYSSÉE | Guide des voyageurs éveillés</title>
+  <!-- Polices uniques : Cormorant Garamond + Montserrat pour élégance et modernité -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #FEFCF5;
+      color: #2C2A28;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Palette unique : terre, sable, indigo profond, or antique */
+    :root {
+      --terracotta: #C17B4C;
+      --sand: #E8DCC4;
+      --indigo-night: #1F2A3A;
+      --sage: #8F9B7C;
+      --gold-antique: #B89A6E;
+      --cream-dark: #F5EFE2;
+      --slate: #4A5B5E;
+    }
+
+    /* motif carte ancienne en fond subtil */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.03"><path fill="none" stroke="%23B89A6E" stroke-width="0.5" d="M20 30 L180 30 M20 60 L180 60 M20 90 L180 90 M20 120 L180 120 M20 150 L180 150 M20 180 L180 180 M30 20 L30 180 M60 20 L60 180 M90 20 L90 180 M120 20 L120 180 M150 20 L150 180 M180 20 L180 180"/><circle cx="40" cy="50" r="2" fill="%23B89A6E"/><circle cx="160" cy="140" r="2" fill="%23B89A6E"/></svg>');
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* Typographie élégante */
+    h1, h2, h3, .logo, .nav-links a, .hero-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    /* Header boussole */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0 28px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(184, 154, 110, 0.3);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--indigo-night);
+    }
+    .logo span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+    .logo i {
+      font-size: 1.4rem;
+      margin-right: 6px;
+      color: var(--gold-antique);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--indigo-night);
+      transition: all 0.25s;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* Boutons signatures */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1.5px solid var(--terracotta);
+      padding: 12px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #A56438;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(193, 123, 76, 0.25);
+    }
+
+    .btn-outline {
+      border-color: var(--gold-antique);
+      color: var(--indigo-night);
+    }
+    .btn-outline:hover {
+      background: rgba(184, 154, 110, 0.08);
+      border-color: var(--terracotta);
+    }
+
+    /* Hero section - carte du monde stylisée */
+    .hero {
+      padding: 60px 0 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(193, 123, 76, 0.1);
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--terracotta);
+      border-radius: 40px;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--indigo-night);
+    }
+    .hero h1 i {
+      color: var(--terracotta);
+      font-style: normal;
+    }
+
+    .hero-desc {
+      color: #5E5A55;
+      max-width: 480px;
+      margin-bottom: 32px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .hero-visual {
+      background: linear-gradient(135deg, #F0E9DD, #E8DFCF);
+      border-radius: 120px 40px 120px 40px;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      transform: rotate(-1deg);
+      transition: transform 0.4s;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+    }
+    .hero-visual:hover {
+      transform: rotate(0deg);
+    }
+    .hero-visual i {
+      font-size: 6rem;
+      color: var(--terracotta);
+      opacity: 0.8;
+    }
+
+    /* Grille des destinations phares */
+    .section {
+      padding: 80px 0;
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .dest-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid #F0E5D8;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    .dest-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+      border-color: var(--gold-antique);
+    }
+    .dest-media {
+      height: 230px;
+      background: #EEE6DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .dest-media i {
+      font-size: 4.5rem;
+      color: var(--terracotta);
+      transition: 0.3s;
+    }
+    .dest-card:hover .dest-media i {
+      transform: scale(1.1);
+      color: var(--gold-antique);
+    }
+    .dest-info {
+      padding: 28px;
+    }
+    .dest-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .dest-location {
+      color: var(--terracotta);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .dest-desc {
+      color: #6B655C;
+      font-size: 0.85rem;
+      margin: 16px 0;
+      line-height: 1.5;
+    }
+    .btn-card {
+      width: 100%;
+      background: #F9F5ED;
+      border: none;
+      padding: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      color: var(--indigo-night);
+      margin-top: 12px;
+    }
+    .btn-card:hover {
+      background: var(--terracotta);
+      color: white;
+    }
+
+    /* Bloc expérience immersive */
+    .immersion {
+      background: var(--indigo-night);
+      color: #F5EFE2;
+      padding: 80px 0;
+      margin: 40px 0;
+      position: relative;
+    }
+    .immersion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      text-align: center;
+    }
+    .immersion-item i {
+      font-size: 2.5rem;
+      color: var(--gold-antique);
+      margin-bottom: 20px;
+    }
+    .immersion-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    /* Carte interactive / conseiller */
+    .guide-expert {
+      background: #F9F3EA;
+      padding: 60px;
+      border-radius: 48px;
+      margin: 60px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+    }
+    .guide-content {
+      flex: 1;
+    }
+    .guide-form {
+      flex: 1;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #E2D5C4;
+      border-radius: 40px;
+      background: white;
+      font-family: 'Montserrat', sans-serif;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+
+    /* Footer */
+    footer {
+      background: #1F2A3A;
+      color: #D9CFC0;
+      padding: 56px 0 32px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .immersion-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .guide-expert {
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><i class="fas fa-compass"></i> ODYSS<span>ÉE</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">EXPÉDITION</a></li>
+        <li><a href="#destinations">CARNET DE ROUTE</a></li>
+        <li><a href="#immersion">EXPÉRIENCES</a></li>
+        <li><a href="#guide">CONSEIL SUR MESURE</a></li>
+      </ul>
+      <a href="#guide" class="btn btn-primary"><i class="fas fa-map-marked-alt"></i> Créer mon itinéraire</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-globe-europe"></i> GUIDE NOMADE DEPUIS 2010</div>
+          <h1>L’art de voyager <i>hors des sentiers</i></h1>
+          <p class="hero-desc">Odyssée est un guide touristique d’un genre nouveau. Nous ne vous montrons pas les lieux communs, nous révélons l’âme des territoires, des rencontres et des silences précieux.</p>
+          <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+            <a href="#destinations" class="btn btn-primary"><i class="fas fa-map"></i> Explorer nos itinéraires</a>
+            <a href="#guide" class="btn btn-outline"><i class="fas fa-headset"></i> Parler à un expert</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <i class="fas fa-mountain"></i>
+          <i class="fas fa-ship" style="margin-left: 20px;"></i>
+          <i class="fas fa-tree" style="margin-left: 20px;"></i>
+          <p style="margin-top: 24px; font-family: 'Cormorant Garamond'; font-size: 0.9rem;">L’inattendu est notre chemin</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations" class="section">
+    <div class="container">
+      <div class="section-sub">INSPIRATIONS VOYAGE</div>
+      <h2>Trésors du monde</h2>
+      <div class="destinations-grid" id="destinationsGrid"></div>
+    </div>
+  </section>
+
+  <div id="immersion" class="immersion">
+    <div class="container">
+      <div class="immersion-grid">
+        <div class="immersion-item"><i class="fas fa-hiking"></i><h4>Randonnées authentiques</h4><p>Guides locaux, sentiers préservés, immersion totale.</p></div>
+        <div class="immersion-item"><i class="fas fa-utensils"></i><h4>Gastronomie des terroirs</h4><p>Chefs, marchés et traditions culinaires secrètes.</p></div>
+        <div class="immersion-item"><i class="fas fa-camera-retro"></i><h4>Rencontres artisanales</h4><p>Ateliers privés, savoir-faire rares, moments uniques.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="guide-expert" id="guide">
+      <div class="guide-content">
+        <div class="section-sub" style="color: var(--terracotta);">CONSEILLER VOYAGE</div>
+        <h2 style="font-size: 2.2rem;">Un itinéraire sur mesure</h2>
+        <p style="margin: 20px 0; color: #5E5A55;">Nos guides-experts conçoivent des parcours uniques en fonction de vos envies, de la durée et du niveau d’aventure. Réponse sous 48h.</p>
+        <ul style="list-style: none; margin-top: 20px;">
+          <li><i class="fas fa-check-circle" style="color: var(--terracotta);"></i> 100% personnalisé</li>
+          <li><i class="fas fa-check-circle" style="color: var(--terracotta);"></i> Hébergements d’exception & hors du commun</li>
+          <li><i class="fas fa-check-circle" style="color: var(--terracotta);"></i> Assistance 24/7 pendant le voyage</li>
+        </ul>
+      </div>
+      <div class="guide-form">
+        <form id="guideForm">
+          <div class="form-group"><input type="text" id="guideName" placeholder="Nom & prénom" required></div>
+          <div class="form-group"><input type="email" id="guideEmail" placeholder="Adresse email" required></div>
+          <div class="form-group">
+            <select id="guideRegion">
+              <option value="">Région d’intérêt</option>
+              <option>Méditerranée secrète</option>
+              <option>Asie des rizières & temples</option>
+              <option>Amérique Latine & Andes</option>
+              <option>Afrique & safaris éthiques</option>
+              <option>Nordiques & fjords</option>
+            </select>
+          </div>
+          <div class="form-group"><textarea rows="2" id="guideMsg" placeholder="Vos envies, dates, nombre de voyageurs..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fas fa-feather-alt"></i> Demander mon voyage sur mesure</button>
+          <p id="guideFeedback" style="margin-top: 16px; font-size: 0.75rem;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px;">
+      <div><div class="logo" style="color: #D9CFC0;"><i class="fas fa-compass"></i> ODYSS<span style="color: var(--gold-antique);">ÉE</span></div><p style="margin-top: 12px; max-width: 260px;">Guide touristique d’exploration authentique. L’aventure commence où finit le guide ordinaire.</p></div>
+      <div><h4>Explorer</h4><ul style="list-style:none; margin-top: 12px;"><li>Destinations</li><li>Philosophie</li><li>Éthique voyage</li></ul></div>
+      <div><h4>Infos pratiques</h4><ul style="list-style:none; margin-top:12px;"><li>FAQ</li><li>Assurance voyage</li><li>Mentions légales</li></ul></div>
+    </div>
+    <div class="copyright" style="text-align: center; margin-top: 56px; font-size: 0.7rem; opacity: 0.6;">© ODYSSÉE — Guide des voyageurs éveillés. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  // Données uniques pour ce guide touristique
+  const destinations = [
+    { name: "Vallées oubliées du Rif", region: "Maroc", description: "Trekking au cœur des montagnes berbères, nuits en écolodge, artisanat ancestral.", icon: "fa-mountain", duration: "8 jours" },
+    { name: "Archipel des Açores", region: "Portugal", description: "Îles volcaniques, lacs d’émeraude, observation des baleines, sentiers côtiers sauvages.", icon: "fa-water", duration: "10 jours" },
+    { name: "Terres sacrées du Népal", region: "Himalaya", description: "Randonnée spirituelle, monastères perchés, accueil chez les sherpas.", icon: "fa-pray", duration: "12 jours" },
+    { name: "Patagonie secrète", region: "Chili / Argentine", description: "Glaciers, pampas et lodges perdus, immersion gaucho.", icon: "fa-glacier", duration: "14 jours" }
+  ];
+
+  const destGrid = document.getElementById('destinationsGrid');
+  if(destGrid) {
+    destGrid.innerHTML = '';
+    destinations.forEach(dest => {
+      const card = document.createElement('div');
+      card.className = 'dest-card';
+      card.innerHTML = `
+        <div class="dest-media"><i class="fas ${dest.icon}"></i></div>
+        <div class="dest-info">
+          <h3>${dest.name}</h3>
+          <div class="dest-location"><i class="fas fa-map-pin"></i> ${dest.region}</div>
+          <div class="dest-desc">${dest.description}</div>
+          <div style="font-size:0.75rem; margin:8px 0;"><i class="far fa-calendar-alt"></i> ${dest.duration} · sur mesure</div>
+          <button class="btn-card request-itinerary" data-dest="${dest.name}">Je veux découvrir ce lieu →</button>
+        </div>
+      `;
+      destGrid.appendChild(card);
+    });
+
+    document.querySelectorAll('.request-itinerary').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const destName = btn.getAttribute('data-dest');
+        const msgField = document.getElementById('guideMsg');
+        if(msgField) {
+          msgField.value = `Bonjour, je souhaite organiser un voyage sur mesure pour découvrir "${destName}". Merci de me faire parvenir une proposition.`;
+          document.getElementById('guide').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  // Gestion formulaire guide expert
+  const guideForm = document.getElementById('guideForm');
+  const guideFeedback = document.getElementById('guideFeedback');
+  if(guideForm) {
+    guideForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameGuide = document.getElementById('guideName')?.value.trim();
+      const emailGuide = document.getElementById('guideEmail')?.value.trim();
+      if(!nameGuide || !emailGuide) {
+        guideFeedback.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Merci de renseigner votre nom et email pour recevoir votre itinéraire personnalisé.';
+        guideFeedback.style.color = '#C17B4C';
+        return;
+      }
+      const submitBtnGuide = guideForm.querySelector('button[type="submit"]');
+      const originalTextGuide = submitBtnGuide.innerHTML;
+      submitBtnGuide.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Création de votre odyssée...';
+      submitBtnGuide.disabled = true;
+      setTimeout(() => {
+        guideFeedback.innerHTML = '<i class="fas fa-check-circle"></i> Votre demande a été transmise. Un guide expert Odyssée vous répondra sous 48h avec un premier projet d’itinéraire.';
+        guideFeedback.style.color = '#8F9B7C';
+        guideForm.reset();
+        submitBtnGuide.innerHTML = originalTextGuide;
+        submitBtnGuide.disabled = false;
+        setTimeout(() => { guideFeedback.innerHTML = ''; }, 5000);
+      }, 1000);
+    });
+  }
+
+  // ancres douces
+  document.querySelectorAll('.nav-links a, .btn-primary[href="#destinations"], .btn-outline[href="#guide"], .btn-primary[href="#guide"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if(href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const targetEl = document.getElementById(targetId);
+        if(targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réserver | Elite Drive</title>
+    <style>
+        body { 
+        font-family: 'Segoe UI',sans-serif; 
+         background: #f4f9ff;
+          display: flex;
+        justify-content: center; 
+           align-items: center; 
+           height: 100vh;
+            margin: 0; 
+        }
+
+
+        .booking-box {
+             background: white;
+              padding: 40px; 
+              border-radius: 20px; 
+              box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+              width: 100%; 
+              max-width: 450px; 
+              text-align: center; 
+            }
+
+
+        h2 { 
+            color: #003366;
+             margin-bottom: 10px;
+           }
+
+
+        #carSelected { 
+            color: #87CEEB;
+             font-weight: bold;
+              font-size: 20px;
+               margin-bottom: 20px;
+             }
+
+
+        input { 
+            width: 100%;
+             padding: 15px; 
+             margin: 10px 0;
+              border: 1px solid #ddd;
+               border-radius: 10px;
+                outline: none;
+             }
+
+
+        input:focus {
+             border-color: #87CEEB; 
+            
+            }
+        .btn-send { 
+            background: #003366; 
+            color: white;
+             border: none;
+              padding: 15px;
+               width: 100%; 
+               border-radius: 10px;
+                font-weight: bold;
+                 cursor: pointer;
+                  transition: 0.3s;
+                   margin-top: 10px;
+                
+                }
+
+        .btn-send:hover {
+             background: #87CEEB; 
+             color: #003366; 
+            
+            }
+    </style>
+</head>
+<body>
+
+   
+
+<div class="booking-box">
+    <h2>Ma Réservation</h2>
+    <div id="carSelected"></div>   <!-- hna fiin ghadiro les imfo dyall tonobiilat  -->
+    <form id="finalForm">
+        <input type="text" id="clientName" placeholder="Votre Nom Complet" required>
+        <input type="tel" placeholder="Votre Téléphone" required>
+        <input type="date" required>
+        <button type="submit" class="btn-send">Confirmer </button>
+    </form>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    .container{
+      border: 2px solid black;
+        border-radius: 10px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    table tr,td{
+        border: 1px solid black;
+        text-align: center;
+        padding: 20px;
+    }
+
+    th{
+        background-color: aqua;
+        text-align: center;
+    }
+    </style>
+</head>
+<body>
+   <div class="container">
+   <h1>Tableau Hiararchique</h1>
+   <table>
+    <tr>
+        <th>
+          nom
+        </th>
+         <th>
+            post
+        </th>
+         <th>
+            dipartemnet 
+        </th>
+    </tr>
+
+
+    <tr>
+        <td rowspan="2">john doe </td>
+        <td>manager</td>
+        <td>marketing</td>
+
+    </tr>
+
+
+
+    <tr>
+        
+        <td>respnsable</td>
+        <td>vnetes</td>
+        
+    </tr>
+    
+    <tr>
+        <td>jane Smith</td>
+        <td>devloppeur</td>
+        <td>informatiue</td>
+        
+    </tr>
+
+
+    
+    <tr>
+        <td colspan="3">fin du tableau</td>
+        <td></td>
+        
+    </tr>
+
+
+   </table>
+   </div>
+</body>
+</html>
+ -->
